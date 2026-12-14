@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaxmetry — Interactive Tests</title>
+  <meta name="description" content="Sample interactive test elements: buttons, links, toggle, and burst triggers.">
+  <link rel="stylesheet" href="../css/vars.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand" aria-label="Yaxmetry home">Yaxmetry</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home / Overview</a>
+        <a href="interactive-tests.html">Interactive Tests</a>
+        <a href="tabs-navigation.html">Navigation &amp; Tabs</a>
+        <a href="forms-actions.html">Forms &amp; Actions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1>Interactive Tests</h1>
+      <p class="page-subtitle">Button variants, links, a toggle button, and burst test triggers. All actions write placeholder entries to the event log.</p>
+    </div>
+
+    <section class="card">
+      <h2>Buttons</h2>
+      <p>Sample buttons of various styles. Primary/secondary act as normal triggers; the toggle persists state; the danger button confirms before firing.</p>
+      <div class="btn-group">
+        <button class="btn btn--primary" data-yax-trigger data-yax-kind="click">Primary button</button>
+        <button class="btn btn--secondary" data-yax-trigger data-yax-kind="click">Secondary button</button>
+        <button class="btn btn--ghost" data-yax-trigger data-yax-kind="click">Ghost button</button>
+        <button class="btn btn--outline" data-yax-trigger data-yax-kind="click">Outline button</button>
+        <button class="btn btn--danger" data-yax-trigger data-yax-kind="click">Danger button</button>
+        <button class="btn btn--toggle" data-yax-trigger data-yax-kind="toggle" aria-pressed="false" data-state="off">
+          <span class="btn--toggle__thumb"></span>
+          <span>Toggle: off</span>
+        </button>
+      </div>
+      <p class="field-note">Tip: click the toggle to switch its state — it logs a toggle event each time.</p>
+    </section>
+
+    <section class="card">
+      <h2>Links</h2>
+      <p>Internal, external test, and anchor/route-style links. External links open in a new tab.</p>
+      <div class="link-list">
+        <a href="../index.html" class="link-card" data-yax-trigger data-yax-kind="nav">
+          <span class="link-icon">&#8592;</span>
+          <div>
+            <span class="link-title">Home / Overview</span>
+            <span class="link-desc">Return to the overview page (internal link)</span>
+          </div>
+          <span class="link-ext">&rarr;</span>
+        </a>
+        <a href="#top" class="link-card" data-yax-trigger data-yax-kind="nav">
+          <span class="link-icon">&#8593;</span>
+          <div>
+            <span class="link-title">Page top (anchor)</span>
+            <span class="link-desc">Anchor-style link to the top of this page</span>
+          </div>
+          <span class="link-ext">&rarr;</span>
+        </a>
+        <a href="https://example.com" class="link-card" target="_blank" rel="noopener noreferrer" data-yax-trigger data-yax-kind="click">
+          <span class="link-icon">&#128279;</span>
+          <div>
+            <span class="link-title">example.com</span>
+            <span class="link-desc">External test link (opens in new tab)</span>
+          </div>
+          <span class="link-ext">&#128279;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Burst / test triggers</h2>
+      <p>Rapid-fire triggers to simulate a burst of test activity in the event log.</p>
+      <div class="btn-group" style="flex-direction: column;">
+        <button class="btn btn--primary" data-yax-trigger data-yax-kind="click">Fire single test event</button>
+        <button class="btn btn--secondary" id="burst-trigger" data-yax-trigger data-yax-kind="click">Fire burst (5 events)</button>
+        <button class="btn btn--ghost" id="log-custom" data-yax-trigger data-yax-kind="system">Log custom marker</button>
+      </div>
+      <p class="field-note" id="burst-hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>Activity output</h2>
+      <p class="empty" id="event-log-empty">No events yet. Click any trigger above to see placeholder actions here.</p>
+      <div class="event-log">
+        <div class="event-log__header">
+          <span class="event-log__title">Event log</span>
+          <button id="clear-events" class="event-log__clear" aria-label="Clear event log">Clear</button>
+        </div>
+        <ul id="event-log-list" class="event-log__list" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker
+  </footer>
+
+  <script>
+    /* Burst trigger: wired inline per-page so modules stay generic */
+    document.addEventListener("DOMContentLoaded", () => {
+      const burst = document.getElementById("burst-trigger");
+      const hint = document.getElementById("burst-hint");
+      if (burst && window.yaxmetryLog) {
+        burst.addEventListener("click", () => {
+          for (let i = 1; i <= 5; i++) {
+            window.yaxmetryLog(`Burst event ${i} of 5`, "click");
+          }
+          hint.textContent = "Burst of 5 events logged.";
+          setTimeout(() => { hint.textContent = ""; }, 1500);
+        });
+      }
+      const custom = document.getElementById("log-custom");
+      if (custom && window.yaxmetryLog) {
+        custom.addEventListener("click", () => {
+          window.yaxmetryLog("Custom test marker logged manually.", "system");
+        });
+      }
+    });
+  </script>
+</body>
+</html>

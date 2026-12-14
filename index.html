@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaxmetry — Home / Overview</title>
+  <meta name="description" content="Yaxmetry static playground site — multi-page shell with tabs, forms, and sample interactive test elements.">
+  <link rel="stylesheet" href="css/vars.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Yaxmetry home">Yaxmetry</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home / Overview</a>
+        <a href="views/interactive-tests.html">Interactive Tests</a>
+        <a href="views/tabs-navigation.html">Navigation &amp; Tabs</a>
+        <a href="views/forms-actions.html">Forms &amp; Actions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1>Yaxmetry</h1>
+      <p class="page-subtitle">Static multi-page site shell. Plain HTML, CSS, and vanilla JavaScript — no frameworks, no bundlers, no analytics tracker.</p>
+    </div>
+
+    <section class="card">
+      <h2>Purpose</h2>
+      <p>This is a clean, self-contained local site with multiple pages and tab navigation plus sample interactive test elements. It is intended as a wiring surface for analytics/metrics logic you can add later.</p>
+      <p>No tracker or metrics collection code is included by design. Add your own instrumentation to the event log or button handlers when ready.</p>
+    </section>
+
+    <div class="status-banner status-banner--info">
+      <strong>Ready for wiring:</strong> use the buttons, links, forms, tabs, and modal across the pages to fire placeholder events into the output box below.
+      <button class="status-banner__dismiss" aria-label="Dismiss info banner">&times;</button>
+    </div>
+
+    <section class="card">
+      <h2>Navigate the site</h2>
+      <p>Each section below opens a dedicated page. The top navigation shows which page is active, and every page shares the same test surface patterns.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Interactive Tests</h3>
+          <p>Button variants, links, a toggle button, and burst test triggers that log placeholder events.</p>
+          <a href="views/interactive-tests.html" class="btn btn--primary">Open Interactive Tests</a>
+        </article>
+        <article class="card">
+          <h3>Navigation &amp; Tabs</h3>
+          <p>Working ARIA tabs, collapsible accordion panels, and a modal/drawer dialog.</p>
+          <a href="views/tabs-navigation.html" class="btn btn--primary">Open Tabs &amp; Navigation</a>
+        </article>
+        <article class="card">
+          <h3>Forms &amp; Actions</h3>
+          <p>Text inputs, selects, checkboxes, submit/reset handlers with sample feedback.</p>
+          <a href="views/forms-actions.html" class="btn btn--primary">Open Forms &amp; Actions</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Activity output (placeholder test actions)</h2>
+      <p class="empty" id="event-log-empty">No events yet. Interact with any page to see placeholder actions appear here.</p>
+      <div class="event-log">
+        <div class="event-log__header">
+          <span class="event-log__title">Event log</span>
+          <button id="clear-events" class="event-log__clear" aria-label="Clear event log">Clear</button>
+        </div>
+        <ul id="event-log-list" class="event-log__list" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker
+  </footer>
+</body>
+</html>

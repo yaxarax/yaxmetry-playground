@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaxmetry — Navigation &amp; Tabs</title>
+  <meta name="description" content="Working ARIA tabs, collapsible accordion panels, and a modal/drawer dialog.">
+  <link rel="stylesheet" href="../css/vars.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand" aria-label="Yaxmetry home">Yaxmetry</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home / Overview</a>
+        <a href="interactive-tests.html">Interactive Tests</a>
+        <a href="tabs-navigation.html">Navigation &amp; Tabs</a>
+        <a href="forms-actions.html">Forms &amp; Actions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1>Navigation &amp; Tabs</h1>
+      <p class="page-subtitle">Accessible tab switching with keyboard navigation, collapsible accordion panels, and a modal/drawer dialog.</p>
+    </div>
+
+    <section class="card">
+      <h2>Tab widget</h2>
+      <p>Click or use the arrow keys to move between tabs. Panel content is toggled with <code>aria-selected</code> and <code>hidden</code>.</p>
+      <div class="tabs">
+        <ul class="tablist" role="tablist" aria-label="Sample tabs">
+          <li role="presentation">
+            <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">Overview</button>
+          </li>
+          <li role="presentation">
+            <button role="tab" id="tab-details" aria-controls="panel-details" aria-selected="false" tabindex="-1">Details</button>
+          </li>
+          <li role="presentation">
+            <button role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Settings</button>
+          </li>
+        </ul>
+
+        <div id="panel-overview" role="tabpanel" tabindex="0" aria-labelledby="tab-overview">
+          <p>Overview panel. This tab is active by default. Each tab button announces its state to assistive technology.</p>
+        </div>
+        <div id="panel-details" role="tabpanel" tabindex="0" aria-labelledby="tab-details" hidden>
+          <p>Details panel. Contains supporting information for the selected item.</p>
+        </div>
+        <div id="panel-settings" role="tabpanel" tabindex="0" aria-labelledby="tab-settings" hidden>
+          <p>Settings panel. Configuration options would go here in a real implementation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Accordion panels</h2>
+      <p>Collapsible sections. Press <kbd>Enter</kbd> or <kbd>Space</kbd> on a header, or click it, to toggle.</p>
+      <div class="accordion">
+        <button class="accordion-header" aria-controls="acc-panel-1" aria-expanded="true">
+          Getting started
+          <span class="accordion-icon" aria-hidden="true"></span>
+        </button>
+        <div id="acc-panel-1" role="region" aria-labelledby="acc-hdr-1" aria-hidden="false">
+          <p>Begin by opening any page in the navigation. All interactions are logged as placeholder events.</p>
+        </div>
+
+        <button class="accordion-header" aria-controls="acc-panel-2" aria-expanded="false">
+          How tabs work
+          <span class="accordion-icon" aria-hidden="true"></span>
+        </button>
+        <div id="acc-panel-2" role="region" aria-labelledby="acc-hdr-2" aria-hidden="true" hidden>
+          <p>The tab widget uses ARIA <code>tablist</code>/<code>tab</code>/<code>tabpanel</code> roles with roving tabindex and arrow-key navigation.</p>
+        </div>
+
+        <button class="accordion-header" aria-controls="acc-panel-3" aria-expanded="false">
+          Staying framework-free
+          <span class="accordion-icon" aria-hidden="true"></span>
+        </button>
+        <div id="acc-panel-3" role="region" aria-labelledby="acc-hdr-3" aria-hidden="true" hidden>
+          <p>This site is plain HTML5, modern CSS with custom properties, and vanilla ES modules. No build step required.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Modal / drawer dialog</h2>
+      <p>Open a dialog to capture focus and dim the page. Press <kbd>Escape</kbd>, click the backdrop, or use the close button to dismiss.</p>
+      <div class="btn-group">
+        <button class="btn btn--primary" data-modal-target="sample-modal">Open modal dialog</button>
+      </div>
+
+      <div class="modal-overlay" id="sample-modal-overlay" aria-hidden="true">
+        <div class="modal" id="sample-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-header">
+            <h3 class="modal-title" id="modal-title">Sample dialog</h3>
+            <button class="modal-close" data-modal-close aria-label="Close dialog">&times;</button>
+          </div>
+          <div class="modal-body">
+            <p>This is a modal/drawer dialog implemented with plain JavaScript. Focus is trapped to the open dialog (keyboard users can Tab within it), and pressing <kbd>Escape</kbd> closes it.</p>
+            <p class="field-note">No framework, no bundler, no tracker — just vanilla JS and ARIA.</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn--ghost" data-modal-close>Cancel</button>
+            <button class="btn btn--primary" data-modal-trigger data-yax-trigger data-yax-kind="click" data-modal-close>Confirm action</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Activity output</h2>
+      <p class="empty" id="event-log-empty">No events yet. Interact with the tabs, accordion, or modal above.</p>
+      <div class="event-log">
+        <div class="event-log__header">
+          <span class="event-log__title">Event log</span>
+          <button id="clear-events" class="event-log__clear" aria-label="Clear event log">Clear</button>
+        </div>
+        <ul id="event-log-list" class="event-log__list" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker
+  </footer>
+</body>
+</html>

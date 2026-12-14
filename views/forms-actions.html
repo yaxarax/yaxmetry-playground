@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaxmetry — Forms &amp; Actions</title>
+  <meta name="description" content="Text inputs, selects, checkboxes, submit/reset handlers with sample feedback.">
+  <link rel="stylesheet" href="../css/vars.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand" aria-label="Yaxmetry home">Yaxmetry</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home / Overview</a>
+        <a href="interactive-tests.html">Interactive Tests</a>
+        <a href="tabs-navigation.html">Navigation &amp; Tabs</a>
+        <a href="forms-actions.html">Forms &amp; Actions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1>Forms &amp; Actions</h1>
+      <p class="page-subtitle">Text inputs, selects, checkboxes, submit/reset handlers with basic sample feedback.</p>
+    </div>
+
+    <section class="card">
+      <h2>Sample form</h2>
+      <form data-test-form id="sample-form" novalidate>
+        <div class="field">
+          <label for="form-name">Name <span class="sr-only">(required)</span></label>
+          <input id="form-name" name="name" type="text" required placeholder="Enter your name" aria-required="true">
+        </div>
+        <div class="field">
+          <label for="form-email">Email</label>
+          <input id="form-email" name="email" type="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="form-category">Category</label>
+          <select id="form-category" name="category">
+            <option value="">Select an option</option>
+            <option value="web">Web</option>
+            <option value="mobile">Mobile</option>
+            <option value="api">API</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field checkbox-field">
+          <input id="form-terms" name="terms" type="checkbox">
+          <label for="form-terms">I agree to the sample terms</label>
+        </div>
+        <div class="field">
+          <label for="form-message">Message</label>
+          <textarea id="form-message" name="message" rows="3" placeholder="Optional message"></textarea>
+          <p class="field-note">This field is optional.</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn--primary" type="submit">Submit</button>
+          <button class="btn btn--secondary" type="reset">Reset</button>
+        </div>
+        <div class="submit-feedback hidden" id="form-feedback"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Status banners</h2>
+      <p>Sample feedback banners you can wire to form or action results.</p>
+      <div class="status-banner status-banner--success">
+        <strong>Success:</strong> sample action completed successfully.
+        <button class="status-banner__dismiss" aria-label="Dismiss success banner">&times;</button>
+      </div>
+      <div class="status-banner status-banner--warning">
+        <strong>Warning:</strong> this is a sample warning message.
+        <button class="status-banner__dismiss" aria-label="Dismiss warning banner">&times;</button>
+      </div>
+      <div class="status-banner status-banner--danger">
+        <strong>Error:</strong> sample error message (no real failure occurred).
+        <button class="status-banner__dismiss" aria-label="Dismiss error banner">&times;</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Activity output</h2>
+      <p class="empty" id="event-log-empty">No events yet. Submit or reset the form to see placeholder actions here.</p>
+      <div class="event-log">
+        <div class="event-log__header">
+          <span class="event-log__title">Event log</span>
+          <button id="clear-events" class="event-log__clear" aria-label="Clear event log">Clear</button>
+        </div>
+        <ul id="event-log-list" class="event-log__list" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker
+  </footer>
+</body>
+</html>
