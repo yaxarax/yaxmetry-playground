@@ -1,5 +1,7 @@
 /* Yaxmetry — activity / event output box and sample test triggers */
 
+import { t } from "./i18n.js";
+
 export function initEvents() {
   const log = document.getElementById("event-log-list");
   const clearBtn = document.getElementById("clear-events");
@@ -55,8 +57,10 @@ export function initEvents() {
         const next = !isOn;
         trigger.setAttribute("data-state", next ? "on" : "off");
         trigger.setAttribute("aria-pressed", String(next));
-        const thumbLabel = trigger.querySelector("span:last-child");
-        if (thumbLabel) thumbLabel.textContent = `Toggle: ${next ? "on" : "off"}`;
+        const labelEl = trigger.querySelector('[data-toggle-label]');
+        if (labelEl) {
+          labelEl.textContent = next ? t('tests.btn-toggle-on') : t('tests.btn-toggle-off');
+        }
       }
 
       window.yaxmetryLog(`Test action: "${label}"`, kind);
@@ -70,4 +74,25 @@ export function initEvents() {
       if (banner) banner.classList.add("hidden");
     });
   });
+
+  // Burst trigger (interactive-tests page)
+  const burstBtn = document.getElementById("burst-trigger");
+  const burstHint = document.getElementById("burst-hint");
+  if (burstBtn && window.yaxmetryLog) {
+    burstBtn.addEventListener("click", () => {
+      for (let i = 1; i <= 5; i++) {
+        window.yaxmetryLog(`Burst event ${i} of 5`, "click");
+      }
+      burstHint.textContent = t('tests.hint-burst');
+      setTimeout(() => { burstHint.textContent = ""; }, 1500);
+    });
+  }
+
+  // Custom marker trigger (interactive-tests page)
+  const customBtn = document.getElementById("log-custom");
+  if (customBtn && window.yaxmetryLog) {
+    customBtn.addEventListener("click", () => {
+      window.yaxmetryLog(t('tests.hint-custom'), "system");
+    });
+  }
 }

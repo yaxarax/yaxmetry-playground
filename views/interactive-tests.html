@@ -52,7 +52,7 @@
         <button class="btn btn--danger" data-yax-trigger data-yax-kind="click" data-i18n="tests.btn-danger">Danger button</button>
         <button class="btn btn--toggle" data-yax-trigger data-yax-kind="toggle" aria-pressed="false" data-state="off" data-i18n="tests.btn-toggle-off">
           <span class="btn--toggle__thumb"></span>
-          <span>Toggle: off</span>
+          <span data-toggle-label>Toggle: off</span>
         </button>
       </div>
       <p class="field-note" data-i18n="tests.tip-toggle">Tip: click the toggle to switch its state — it logs a toggle event each time.</p>
@@ -114,28 +114,5 @@
   </main>
 
   <footer class="footer" data-i18n="generic.footer">Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker</footer>
-
-  <script>
-    /* Burst trigger: wired inline per-page so modules stay generic */
-    document.addEventListener("DOMContentLoaded", () => {
-      const burst = document.getElementById("burst-trigger");
-      const hint = document.getElementById("burst-hint");
-      if (burst && window.yaxmetryLog) {
-        burst.addEventListener("click", () => {
-          for (let i = 1; i <= 5; i++) {
-            window.yaxmetryLog(`Burst event ${i} of 5`, "click");
-          }
-          hint.textContent = "Burst of 5 events logged.";
-          setTimeout(() => { hint.textContent = ""; }, 1500);
-        });
-      }
-      const custom = document.getElementById("log-custom");
-      if (custom && window.yaxmetryLog) {
-        custom.addEventListener("click", () => {
-          window.yaxmetryLog("Custom test marker logged manually.", "system");
-        });
-      }
-    });
-  </script>
 </body>
 </html>

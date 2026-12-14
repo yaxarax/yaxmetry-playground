@@ -1,5 +1,7 @@
 /* Yaxmetry — form submit/reset handlers with sample feedback */
 
+import { t } from "./i18n.js";
+
 export function initForms() {
   document.querySelectorAll("form[data-test-form]").forEach((form) => {
     const feedback = form.querySelector(".submit-feedback");
@@ -22,7 +24,7 @@ export function initForms() {
       });
 
       if (!valid) {
-        showFeedback(feedback, "Please fill in the required fields.", "info");
+        showFeedback(feedback, t('forms.valid-required'), "info");
         return;
       }
 
@@ -31,7 +33,7 @@ export function initForms() {
 
       showFeedback(
         feedback,
-        `Form submitted successfully. Received: ${JSON.stringify(payload)}`,
+        `${t('forms.submitted')} ${JSON.stringify(payload)}`,
         "success"
       );
       form.reset();
@@ -46,6 +48,16 @@ export function initForms() {
       submitBtn && submitBtn.blur();
     });
   });
+
+  // Range slider value display (forms-actions page)
+  const rangeInput = document.getElementById("form-range");
+  const rangeOutput = document.getElementById("form-range-value");
+  if (rangeInput && rangeOutput) {
+    rangeOutput.textContent = rangeInput.value;
+    rangeInput.addEventListener("input", () => {
+      rangeOutput.textContent = rangeInput.value;
+    });
+  }
 }
 
 function showFeedback(feedback, message, kind) {

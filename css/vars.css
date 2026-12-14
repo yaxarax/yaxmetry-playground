@@ -55,6 +55,11 @@
   /* Motion */
   --transition-fast: 120ms ease;
   --transition-base: 180ms ease;
+
+  /* Layout */
+  --container-max-width: 1000px;
+  --color-bg-alt: #f9fafb;
+  --color-border-inner: #e5e7eb;
 }
 
 /* ---------- Dark theme overrides ---------- */
@@ -77,6 +82,8 @@
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --color-bg-alt: #0f172a;
+  --color-border-inner: #334155;
 
   input,
   select,

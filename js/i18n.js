@@ -226,6 +226,7 @@ const DICTIONARY = {
     'generic.cancel': 'Cancel',
     'generic.skip': 'Skip to main content',
     'generic.footer': 'Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker',
+    'i18n.locale-changed': 'Language changed to {locale}.',
   },
 
   de: {
@@ -443,6 +444,7 @@ const DICTIONARY = {
     'generic.cancel': 'Abbrechen',
     'generic.skip': 'Zum Hauptinhalt springen',
     'generic.footer': 'Yaxmetry Spielwiese &middot; reines HTML/CSS/JS &middot; kein Analysen-Tracker',
+    'i18n.locale-changed': 'Sprache geändert auf {locale}.',
   },
 };
 
@@ -493,7 +495,7 @@ export function setLocale(locale) {
     // localStorage may be disabled; ignore
   }
   applyTranslations();
-  announce(t('generic.confirm'));
+  announce(t('i18n.locale-changed', { locale: currentLocale.toUpperCase() }));
 }
 
 export function initI18n() {

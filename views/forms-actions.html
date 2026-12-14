@@ -156,19 +156,5 @@
   </main>
 
   <footer class="footer" data-i18n="generic.footer">Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker</footer>
-
-  <script>
-    /* Range slider value display */
-    document.addEventListener("DOMContentLoaded", () => {
-      const range = document.getElementById("form-range");
-      const output = document.getElementById("form-range-value");
-      if (range && output) {
-        output.textContent = range.value;
-        range.addEventListener("input", () => {
-          output.textContent = range.value;
-        });
-      }
-    });
-  </script>
 </body>
 </html>

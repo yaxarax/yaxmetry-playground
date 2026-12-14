@@ -8,6 +8,8 @@ This is a generic loader only. It does not implement any analytics tracker
 or metrics collection itself.
 */
 
+import { t } from "./i18n.js";
+
 const LOADER_ATTR = 'data-yax-loader-script';
 
 export function initScriptLoader() {
@@ -74,11 +76,27 @@ export function initScriptLoader() {
     if (timeShownEl) timeShownEl.textContent = now();
   }
 
+  function setUrlInputValid(isValid) {
+    if (!urlInput) return;
+    if (isValid) {
+      urlInput.removeAttribute('aria-invalid');
+    } else {
+      urlInput.setAttribute('aria-invalid', 'true');
+    }
+  }
+
   function buildUrl(raw) {
     let url = (raw || '').trim();
-    if (!url) return '';
+    if (!url) {
+      setUrlInputValid(false);
+      return '';
+    }
     // Require an absolute URL so relative resolution is predictable.
-    if (!/^https?:\/\//i.test(url)) return '';
+    if (!/^https?:\/\//i.test(url)) {
+      setUrlInputValid(false);
+      return '';
+    }
+    setUrlInputValid(true);
     if (cacheBustCheckbox.checked) {
       const separator = url.includes('?') ? '&' : '?';
       url += `${separator}t=${Date.now()}`;
@@ -106,6 +124,7 @@ export function initScriptLoader() {
       currentScript.parentNode.removeChild(currentScript);
     }
     currentScript = null;
+    lastUrl = '';
     log(`Removed injected script: ${removedUrl}`, 'system');
     return removedUrl;
   }
@@ -116,9 +135,9 @@ export function initScriptLoader() {
     try {
       // Indirect eval so the snippet runs in global scope (can access window).
       (0, eval)(snippet);
-      log('Ran init snippet.', 'system');
+      log(t('loader.log-snippet'), 'system');
     } catch (error) {
-      log(`Init snippet error: ${error.message}`, 'danger');
+      log(t('loader.log-snippet-error', { error: error.message }), 'danger');
     }
   }
 
@@ -138,16 +157,16 @@ export function initScriptLoader() {
     script.onload = () => {
       currentScript = script;
       lastUrl = url;
-      setStatus(`Loaded: ${url}`, 'success');
-      log(`Script loaded successfully: ${url}`, 'success');
+      setStatus(t('loader.status-loaded', { url }), 'success');
+      log(t('loader.log-loaded', { url }), 'success');
       if (urlShownEl) urlShownEl.textContent = url;
       runSnippet();
     };
 
     script.onerror = () => {
       currentScript = null;
-      setStatus(`Failed to load: ${url}`, 'danger');
-      log(`Script failed to load: ${url}`, 'danger');
+      setStatus(t('loader.status-failed', { url }), 'danger');
+      log(t('loader.log-failed', { url }), 'danger');
       if (script.parentNode) script.parentNode.removeChild(script);
       if (urlShownEl) urlShownEl.textContent = url;
     };
@@ -155,8 +174,8 @@ export function initScriptLoader() {
     document.head.appendChild(script);
     currentScript = script;
     lastUrl = url;
-    setStatus(`Loading: ${url}`, 'info');
-    log(`Injecting script: ${url}`, 'info');
+    setStatus(t('loader.status-loading', { url }), 'info');
+    log(t('loader.log-injecting', { url }), 'info');
     if (urlShownEl) urlShownEl.textContent = url;
   }
 
@@ -164,8 +183,8 @@ export function initScriptLoader() {
     event.preventDefault();
     const url = buildUrl(urlInput && urlInput.value);
     if (!url) {
-      setStatus('Enter a valid absolute script URL (http:// or https://).', 'warning');
-      log('Load attempted with empty or invalid URL.', 'warning');
+      setStatus(t('loader.status-invalid-url'), 'warning');
+      log(t('loader.log-empty-url'), 'warning');
       return;
     }
     inject(url);
@@ -175,7 +194,7 @@ export function initScriptLoader() {
     event.preventDefault();
     const url = buildUrl((urlInput && urlInput.value) || lastUrl);
     if (!url) {
-      setStatus('Enter a valid absolute script URL (http:// or https://).', 'warning');
+      setStatus(t('loader.status-invalid-url'), 'warning');
       return;
     }
     inject(url);
@@ -184,8 +203,8 @@ export function initScriptLoader() {
   unloadBtn.addEventListener('click', (event) => {
     event.preventDefault();
     removeCurrent();
-    setStatus('Script unloaded.', 'info');
-    log('Script unloaded by user.', 'system');
+    setStatus(t('loader.status-unloaded'), 'info');
+    log(t('loader.log-unloaded'), 'system');
     if (urlShownEl) urlShownEl.textContent = '-';
     if (timeShownEl) timeShownEl.textContent = '-';
   });
@@ -193,7 +212,7 @@ export function initScriptLoader() {
   if (clearLogBtn) {
     clearLogBtn.addEventListener('click', () => {
       logList.innerHTML = '';
-      log('Log cleared.', 'system');
+      log(t('loader.log-cleared'), 'system');
     });
   }
 }

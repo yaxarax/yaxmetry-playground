@@ -10,6 +10,8 @@ A lightweight notes / JSON / Markdown scratchpad with:
 No analytics or metrics code is included.
 */
 
+import { t } from "./i18n.js";
+
 const DRAFT_KEY = 'yaxmetry-editor-draft';
 
 export function initEditor() {
@@ -49,10 +51,7 @@ export function initEditor() {
     const saved = localStorage.getItem(DRAFT_KEY);
     if (saved !== null && saved !== '') {
       textarea.value = saved;
-      showStatus('editor.draft-restored' ? 'Draft restored from localStorage.' : '', 0);
-      // Use i18n if available
-      const msg = (typeof t === 'function' ? t('editor.draft-restored') : 'Draft restored from localStorage.');
-      showStatus(msg, 1500);
+      showStatus(t('editor.draft-restored'), 1500);
     }
   } catch (e) {
     // localStorage disabled; ignore
@@ -74,7 +73,7 @@ export function initEditor() {
   formatBtn.addEventListener('click', () => {
     let value = textarea.value.trim();
     if (!value) {
-      showStatus(typeof t === 'function' ? t('editor.copy-failed') : 'Nothing to format.', 1500);
+      showStatus(t('editor.copy-failed'), 1500);
       return;
     }
     let formatted;
@@ -86,22 +85,22 @@ export function initEditor() {
     }
     textarea.value = formatted;
     textarea.dispatchEvent(new Event('input'));
-    showStatus(typeof t === 'function' ? t('editor.draft-saved') : 'Formatted and saved.', 1500);
+    showStatus(t('editor.draft-saved'), 1500);
   });
 
   // Copy
   copyBtn.addEventListener('click', async () => {
     const value = textarea.value;
     if (!value) {
-      showStatus(typeof t === 'function' ? t('editor.copy-failed') : 'Nothing to copy.', 1500);
+      showStatus(t('editor.copy-failed'), 1500);
       return;
     }
     try {
       await navigator.clipboard.writeText(value);
-      showStatus(typeof t === 'function' ? t('editor.copied') : 'Copied to clipboard.', 1500);
+      showStatus(t('editor.copied'), 1500);
       window.yaxmetryLog?.('Editor content copied to clipboard', 'click');
     } catch (e) {
-      showStatus(typeof t === 'function' ? t('editor.copy-failed') : 'Copy failed.', 1500);
+      showStatus(t('editor.copy-failed'), 1500);
     }
   });
 
@@ -114,7 +113,7 @@ export function initEditor() {
     } catch (e) {
       // ignore
     }
-    showStatus(typeof t === 'function' ? t('editor.draft-cleared') : 'Draft cleared.', 1500);
+    showStatus(t('editor.draft-cleared'), 1500);
     window.yaxmetryLog?.('Editor draft cleared', 'click');
   });
 
@@ -149,7 +148,7 @@ export function initEditor() {
       }
       textarea.value = text;
       textarea.dispatchEvent(new Event('input'));
-      showStatus(typeof t === 'function' ? t('editor.draft-saved') : 'Preset loaded and saved.', 1500);
+      showStatus(t('editor.draft-saved'), 1500);
     });
   });
 }
