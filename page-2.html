@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="site.title">Yaxmetry</title>
+  <meta name="description" content="Component playground — buttons, badges, counter, forms, and accordion demo.">
+  <link rel="stylesheet" href="css/vars.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="generic.skip">Skip to main content</a>
+  <div id="aria-announcer" aria-live="polite" class="sr-only"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" data-i18n="site.brand" aria-label="Yaxmetry home">Yaxmetry</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" data-i18n="nav.home">Home / Overview</a>
+        <a href="views/interactive-tests.html" data-i18n="nav.interactive-tests">Interactive Tests</a>
+        <a href="views/tabs-navigation.html" data-i18n="nav.tabs-navigation">Navigation &amp; Tabs</a>
+        <a href="views/forms-actions.html" data-i18n="nav.forms-actions">Forms &amp; Actions</a>
+        <a href="views/script-loader.html" data-i18n="nav.script-loader">Script Loader</a>
+        <a href="views/editor-scratchpad.html" data-i18n="nav.editor">Editor &amp; Scratchpad</a>
+        <a href="page-2.html" data-i18n="nav.page-2" aria-current="page">Page 2 — Component Playground</a>
+        <a href="page-3.html" data-i18n="nav.page-3">Page 3 — Content &amp; Typography</a>
+      </nav>
+      <div class="header-toolbar" role="group" aria-label="Settings">
+        <button class="toolbar-btn" data-theme-switch aria-label="Toggle dark/light theme" title="Toggle theme">🌓</button>
+        <div class="toolbar-separator" aria-hidden="true"></div>
+        <button class="toolbar-btn" data-lang-switch="en" aria-label="English">EN</button>
+        <button class="toolbar-btn" data-lang-switch="de" aria-label="Deutsch">DE</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1 data-i18n="page2.heading">Component Playground</h1>
+      <p class="page-subtitle" data-i18n="page2.subtitle">A hands-on showcase of buttons, badges, counter, form controls, and accordion panels. Use these to verify layout, responsiveness, and interaction across viewports.</p>
+    </div>
+
+    <section class="card">
+      <h2 data-i18n="page2.buttons">Buttons</h2>
+      <p data-i18n="page2.buttons-text">Try each button variant. Toggle state persists between clicks.</p>
+      <div class="btn-group">
+        <button class="btn btn--primary" data-yax-trigger data-yax-kind="click" data-i18n="tests.btn-primary">Primary button</button>
+        <button class="btn btn--secondary" data-yax-trigger data-yax-kind="click" data-i18n="tests.btn-secondary">Secondary button</button>
+        <button class="btn btn--ghost" data-yax-trigger data-yax-kind="click" data-i18n="tests.btn-ghost">Ghost button</button>
+        <button class="btn btn--outline" data-yax-trigger data-yax-kind="click" data-i18n="tests.btn-outline">Outline button</button>
+        <button class="btn btn--danger" data-yax-trigger data-yax-kind="click" data-i18n="tests.btn-danger">Danger button</button>
+        <button class="btn btn--toggle" data-yax-trigger data-yax-kind="toggle" aria-pressed="false" data-state="off" data-i18n="tests.btn-toggle-off">
+          <span class="btn--toggle__thumb"></span>
+          <span data-toggle-label>Toggle: off</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page2.badges">Badges</h2>
+      <p data-i18n="page2.badges-text">Small status labels for quick visual cues.</p>
+      <span class="badge badge--info" data-i18n="badge.info">Info</span>
+      <span class="badge badge--success" data-i18n="badge.success">Success</span>
+      <span class="badge badge--warning" data-i18n="badge.warning">Warning</span>
+      <span class="badge badge--danger" data-i18n="badge.danger">Danger</span>
+      <span class="badge badge--neutral" data-i18n="badge.neutral">Neutral</span>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page2.counter">Counter / Stepper</h2>
+      <p data-i18n="page2.counter-text">Increment, decrement, or reset the counter. Bounds are 0 to 100.</p>
+      <div class="counter">
+        <button class="counter__btn" data-counter="decrement" aria-label="Decrement">−</button>
+        <span class="counter__value">0</span>
+        <button class="counter__btn" data-counter="increment" aria-label="Increment">+</button>
+        <button class="counter__btn" data-counter="reset" aria-label="Reset">↻</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page2.accordion">Accordion Panels</h2>
+      <p data-i18n="page2.accordion-text">Collapsible sections. Press <kbd>Enter</kbd> or <kbd>Space</kbd> on a header, or click it, to toggle.</p>
+      <div class="accordion">
+        <button class="accordion-header" aria-controls="p2-acc-1" aria-expanded="true">
+          <span data-i18n="page2.acc-1">What is Yaxmetry?</span>
+          <span class="accordion-icon" aria-hidden="true"></span>
+        </button>
+        <div id="p2-acc-1" role="region" aria-labelledby="p2-acc-hdr-1" aria-hidden="false">
+          <p data-i18n="page2.acc-1-text">Yaxmetry is a static playground site for testing UI interactions before wiring in analytics and metrics logic.</p>
+        </div>
+
+        <button class="accordion-header" aria-controls="p2-acc-2" aria-expanded="false">
+          <span data-i18n="page2.acc-2">Tech stack</span>
+          <span class="accordion-icon" aria-hidden="true"></span>
+        </button>
+        <div id="p2-acc-2" role="region" aria-labelledby="p2-acc-hdr-2" aria-hidden="true" hidden>
+          <p data-i18n="page2.acc-2-text">Plain HTML5, CSS custom properties, and vanilla ES modules. No frameworks, no bundlers, no build step.</p>
+        </div>
+
+        <button class="accordion-header" aria-controls="p2-acc-3" aria-expanded="false">
+          <span data-i18n="page2.acc-3">Responsive?</span>
+          <span class="accordion-icon" aria-hidden="true"></span>
+        </button>
+        <div id="p2-acc-3" role="region" aria-labelledby="p2-acc-hdr-3" aria-hidden="true" hidden>
+          <p data-i18n="page2.acc-3-text">Yes. The layout adapts from 375px mobile up to wide desktop viewports.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page2.navigate">Go elsewhere</h2>
+      <p data-i18n="page2.navigate-text">Visit the other pages in the playground.</p>
+      <div class="btn-group">
+        <a href="page-3.html" class="btn btn--primary" data-i18n="nav.page-3">Page 3 — Content &amp; Typography</a>
+        <a href="views/interactive-tests.html" class="btn btn--secondary" data-i18n="nav.interactive-tests">Interactive Tests</a>
+        <a href="views/forms-actions.html" class="btn btn--secondary" data-i18n="nav.forms-actions">Forms &amp; Actions</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page2.activity">Activity output</h2>
+      <p class="empty" id="event-log-empty" data-i18n="page2.activity-empty">No events yet. Interact with the controls above.</p>
+      <div class="event-log">
+        <div class="event-log__header">
+          <span class="event-log__title">Event log</span>
+          <button id="clear-events" class="event-log__clear" aria-label="Clear event log">Clear</button>
+        </div>
+        <ul id="event-log-list" class="event-log__list" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-i18n="generic.footer">Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker</footer>
+</body>
+</html>

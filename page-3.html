@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="site.title">Yaxmetry</title>
+  <meta name="description" content="Content and typography demo — headings, blockquote, lists, and long-form text.">
+  <link rel="stylesheet" href="css/vars.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="generic.skip">Skip to main content</a>
+  <div id="aria-announcer" aria-live="polite" class="sr-only"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" data-i18n="site.brand" aria-label="Yaxmetry home">Yaxmetry</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" data-i18n="nav.home">Home / Overview</a>
+        <a href="views/interactive-tests.html" data-i18n="nav.interactive-tests">Interactive Tests</a>
+        <a href="views/tabs-navigation.html" data-i18n="nav.tabs-navigation">Navigation &amp; Tabs</a>
+        <a href="views/forms-actions.html" data-i18n="nav.forms-actions">Forms &amp; Actions</a>
+        <a href="views/script-loader.html" data-i18n="nav.script-loader">Script Loader</a>
+        <a href="views/editor-scratchpad.html" data-i18n="nav.editor">Editor &amp; Scratchpad</a>
+        <a href="page-2.html" data-i18n="nav.page-2">Page 2 — Component Playground</a>
+        <a href="page-3.html" data-i18n="nav.page-3" aria-current="page">Page 3 — Content &amp; Typography</a>
+      </nav>
+      <div class="header-toolbar" role="group" aria-label="Settings">
+        <button class="toolbar-btn" data-theme-switch aria-label="Toggle dark/light theme" title="Toggle theme">🌓</button>
+        <div class="toolbar-separator" aria-hidden="true"></div>
+        <button class="toolbar-btn" data-lang-switch="en" aria-label="English">EN</button>
+        <button class="toolbar-btn" data-lang-switch="de" aria-label="Deutsch">DE</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1 data-i18n="page3.heading">Content &amp; Typography</h1>
+      <p class="page-subtitle" data-i18n="page3.subtitle">A long-form content page for testing typography, headings, lists, blockquotes, and responsive text layout across viewports.</p>
+    </div>
+
+    <section class="card">
+      <h2 data-i18n="page3.headings">Headings</h2>
+      <h1 data-i18n="page3.h1">Heading 1</h1>
+      <h2 data-i18n="page3.h2">Heading 2</h2>
+      <h3 data-i18n="page3.h3">Heading 3</h3>
+      <h4 data-i18n="page3.h4">Heading 4</h4>
+      <p data-i18n="page3.headings-text">All heading levels scale via CSS custom properties and adapt to dark/light theme.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page3.text">Paragraphs &amp; Text</h2>
+      <p data-i18n="page3.p1">Yaxmetry is a standalone static playground website built entirely with plain HTML5, modern CSS (CSS custom properties), and vanilla ES modules. There are no frameworks, no build bundlers, and no analytics tracker code included by design.</p>
+      <p data-i18n="page3.p2">Use this page to verify that body text, line length, and paragraph spacing remain readable from 375px mobile screens up to wide desktop monitors. The <code>max-width</code> constraint on <code>main</code> keeps line length comfortable for reading.</p>
+      <p data-i18n="page3.p3">Inline <code>code</code> snippets, <strong>bold text</strong>, <em>italic text</em>, and <a href="page-2.html">internal links</a> all render within the normal text flow.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page3.lists">Lists</h2>
+      <h3 data-i18n="page3.ul">Unordered list</h3>
+      <ul data-i18n="page3.ul-content">
+        <li>Plain HTML5 structure</li>
+        <li>CSS custom properties for theming</li>
+        <li>Vanilla ES modules for interactivity</li>
+        <li>No npm, Vite, or Webpack required</li>
+      </ul>
+      <h3 data-i18n="page3.ol">Ordered list</h3>
+      <ol data-i18n="page3.ol-content">
+        <li>Open <code>index.html</code> in a browser</li>
+        <li>Navigate between pages using the header links</li>
+        <li>Toggle dark/light theme and EN/DE language</li>
+        <li>Verify responsive layout at 375px, 768px, and desktop</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page3.blockquote">Blockquote</h2>
+      <blockquote>
+        <p data-i18n="page3.quote">“Keep it simple. Plain HTML, CSS, and vanilla JavaScript are enough for a solid playground shell — add complexity only when you need it.”</p>
+        <footer data-i18n="page3.quote-author">— Yaxmetry design principle</footer>
+      </blockquote>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page3.navigate">Go elsewhere</h2>
+      <p data-i18n="page3.navigate-text">Return to the home page or visit the component playground.</p>
+      <div class="btn-group">
+        <a href="index.html" class="btn btn--primary" data-i18n="nav.home">Home / Overview</a>
+        <a href="page-2.html" class="btn btn--secondary" data-i18n="nav.page-2">Page 2 — Component Playground</a>
+        <a href="views/editor-scratchpad.html" class="btn btn--secondary" data-i18n="nav.editor">Editor &amp; Scratchpad</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="page3.activity">Activity output</h2>
+      <p class="empty" id="event-log-empty" data-i18n="page3.activity-empty">No events yet. Navigate between pages to see placeholder actions.</p>
+      <div class="event-log">
+        <div class="event-log__header">
+          <span class="event-log__title">Event log</span>
+          <button id="clear-events" class="event-log__clear" aria-label="Clear event log">Clear</button>
+        </div>
+        <ul id="event-log-list" class="event-log__list" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-i18n="generic.footer">Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker</footer>
+</body>
+</html>

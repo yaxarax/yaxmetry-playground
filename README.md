@@ -8,8 +8,10 @@ This project is **vibecoded**.
 
 ## Features
 
-- **6 pages** reachable via shared top navigation:
+- **8 pages** reachable via shared top navigation:
   - `index.html` — Home / Overview
+  - `page-2.html` — Component Playground (buttons, badges, counter, accordion)
+  - `page-3.html` — Content & Typography (headings, lists, blockquotes, long-form text)
   - `views/interactive-tests.html` — Button variants (primary/secondary/ghost/outline/danger/toggle), links (internal/anchor/external), burst test triggers
   - `views/tabs-navigation.html` — Accessible ARIA tabs (keyboard nav), accordion panels, modal/drawer dialog
   - `views/forms-actions.html` — Form with text/email/url/password/number/range/color/date/select/checkbox/textarea/radios, submit/reset with validation feedback, status banners
@@ -27,6 +29,8 @@ This project is **vibecoded**.
 ```
 yaxmetry-playground/
 ├── index.html              # Home / Overview
+├── page-2.html             # Component Playground
+├── page-3.html             # Content & Typography
 ├── README.md
 ├── css/
 │   ├── vars.css            # Design tokens (colors, spacing, type, shadows, motion)
@@ -114,6 +118,8 @@ Committed on `main`. Working tree is clean:
 ```
 css/          design tokens, base, layout, components
 index.html    home / overview
+page-2.html   component playground
+page-3.html   content & typography
 js/           vanilla ES module entry point + features
 views/        5 view pages
 README.md     project documentation
