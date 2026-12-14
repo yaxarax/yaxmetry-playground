@@ -124,3 +124,7 @@ js/           vanilla ES module entry point + features
 views/        5 view pages
 README.md     project documentation
 ```
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
