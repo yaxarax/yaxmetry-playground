@@ -50,7 +50,7 @@
 }
 .btn--secondary:hover:not(:disabled) {
   background: var(--color-bg-alt);
-  border-color: #d1d5db;
+  border-color: var(--color-border-inner);
 }
 
 .btn--ghost {
@@ -119,6 +119,10 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+.btn-group--stack {
+  flex-direction: column;
 }
 
 /* ---------- Links chip list ---------- */
@@ -420,7 +424,7 @@
 }
 .modal-close:hover {
   color: var(--color-text);
-  background: #f3f4f6;
+  background: var(--color-bg-alt);
 }
 
 .modal-body {
@@ -523,7 +527,7 @@
 }
 .event-log__clear:hover {
   color: var(--color-text);
-  background: #e5e7eb;
+  background: var(--color-bg-alt);
 }
 
 .event-log__list {
@@ -703,7 +707,7 @@ blockquote {
   color: var(--color-text);
   border-radius: var(--radius-sm);
 }
-.counter__btn:hover { background: #f3f4f6; }
+.counter__btn:hover { background: var(--color-bg-alt); }
 .counter__value {
   min-width: 2.5rem;
   text-align: center;

@@ -6,7 +6,7 @@ prefers-color-scheme media query, and persists changes.
 No analytics or metrics code is included.
 */
 
-import { t } from "./i18n.js";
+import { t, announce } from "./i18n.js";
 
 const THEME_KEY = 'yaxmetry-theme';
 const THEME_ATTR = 'data-theme';
