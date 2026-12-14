@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yaxmetry — Home / Overview</title>
-  <meta name="description" content="Yaxmetry static playground site — multi-page shell with tabs, forms, and sample interactive test elements.">
+  <title data-i18n="site.title">Yaxmetry</title>
+  <meta name="description" content="Yaxmetry static playground site — multi-page shell with tabs, editor, forms, and sample interactive test elements.">
   <link rel="stylesheet" href="css/vars.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -12,62 +12,82 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link" data-i18n="generic.skip">Skip to main content</a>
+  <div id="aria-announcer" aria-live="polite" class="sr-only"></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand" aria-label="Yaxmetry home">Yaxmetry</a>
+      <a href="index.html" class="brand" data-i18n="site.brand" aria-label="Yaxmetry home">Yaxmetry</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home / Overview</a>
-        <a href="views/interactive-tests.html">Interactive Tests</a>
-        <a href="views/tabs-navigation.html">Navigation &amp; Tabs</a>
-        <a href="views/forms-actions.html">Forms &amp; Actions</a>
+        <a href="index.html" data-i18n="nav.home">Home / Overview</a>
+        <a href="views/interactive-tests.html" data-i18n="nav.interactive-tests">Interactive Tests</a>
+        <a href="views/tabs-navigation.html" data-i18n="nav.tabs-navigation">Navigation &amp; Tabs</a>
+        <a href="views/forms-actions.html" data-i18n="nav.forms-actions">Forms &amp; Actions</a>
+        <a href="views/script-loader.html" data-i18n="nav.script-loader">Script Loader</a>
+        <a href="views/editor-scratchpad.html" data-i18n="nav.editor">Editor &amp; Scratchpad</a>
       </nav>
+      <div class="header-toolbar" role="group" aria-label="Settings">
+        <button class="toolbar-btn" data-theme-switch aria-label="Toggle dark/light theme" title="Toggle theme">🌓</button>
+        <div class="toolbar-separator" aria-hidden="true"></div>
+        <button class="toolbar-btn" data-lang-switch="en" aria-label="English">EN</button>
+        <button class="toolbar-btn" data-lang-switch="de" aria-label="Deutsch">DE</button>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
     <div class="page-header">
-      <h1>Yaxmetry</h1>
-      <p class="page-subtitle">Static multi-page site shell. Plain HTML, CSS, and vanilla JavaScript — no frameworks, no bundlers, no analytics tracker.</p>
+      <h1 data-i18n="home.heading">Yaxmetry</h1>
+      <p class="page-subtitle" data-i18n="home.subtitle">Static multi-page site shell. Plain HTML, CSS, and vanilla JavaScript — no frameworks, no bundlers, no analytics tracker.</p>
     </div>
 
     <section class="card">
-      <h2>Purpose</h2>
-      <p>This is a clean, self-contained local site with multiple pages and tab navigation plus sample interactive test elements. It is intended as a wiring surface for analytics/metrics logic you can add later.</p>
-      <p>No tracker or metrics collection code is included by design. Add your own instrumentation to the event log or button handlers when ready.</p>
+      <h2 data-i18n="home.purpose">Purpose</h2>
+      <p data-i18n="home.purpose-text">This is a clean, self-contained local site with multiple pages, tabs, an editor/scratchpad, and sample interactive test elements. It is intended as a wiring surface for analytics/metrics logic you can add later.</p>
+      <p data-i18n="home.no-tracker">No tracker or metrics collection code is included by design. Add your own instrumentation to the event log or button handlers when ready.</p>
     </section>
 
     <div class="status-banner status-banner--info">
-      <strong>Ready for wiring:</strong> use the buttons, links, forms, tabs, and modal across the pages to fire placeholder events into the output box below.
+      <strong data-i18n="home.ready">Ready for wiring:</strong>
+      <span data-i18n="home.ready-text">Use the buttons, links, forms, tabs, editor, and script loader across the pages to fire placeholder events into the output box below.</span>
       <button class="status-banner__dismiss" aria-label="Dismiss info banner">&times;</button>
     </div>
 
     <section class="card">
-      <h2>Navigate the site</h2>
-      <p>Each section below opens a dedicated page. The top navigation shows which page is active, and every page shares the same test surface patterns.</p>
+      <h2 data-i18n="home.navigate">Navigate the site</h2>
+      <p data-i18n="home.navigate-text">Each section below opens a dedicated page. The top navigation shows which page is active, and every page shares the same test surface patterns.</p>
       <div class="grid">
         <article class="card">
-          <h3>Interactive Tests</h3>
-          <p>Button variants, links, a toggle button, and burst test triggers that log placeholder events.</p>
-          <a href="views/interactive-tests.html" class="btn btn--primary">Open Interactive Tests</a>
+          <h3 data-i18n="home.interactive-tests.title">Interactive Tests</h3>
+          <p data-i18n="home.interactive-tests.text">Button variants, links, a toggle button, and burst test triggers that log placeholder events.</p>
+          <a href="views/interactive-tests.html" class="btn btn--primary" data-i18n="nav.interactive-tests">Interactive Tests</a>
         </article>
         <article class="card">
-          <h3>Navigation &amp; Tabs</h3>
-          <p>Working ARIA tabs, collapsible accordion panels, and a modal/drawer dialog.</p>
-          <a href="views/tabs-navigation.html" class="btn btn--primary">Open Tabs &amp; Navigation</a>
+          <h3 data-i18n="home.tabs.title">Navigation &amp; Tabs</h3>
+          <p data-i18n="home.tabs.text">Working ARIA tabs, collapsible accordion panels, and a modal/drawer dialog.</p>
+          <a href="views/tabs-navigation.html" class="btn btn--primary" data-i18n="nav.tabs-navigation">Navigation &amp; Tabs</a>
         </article>
         <article class="card">
-          <h3>Forms &amp; Actions</h3>
-          <p>Text inputs, selects, checkboxes, submit/reset handlers with sample feedback.</p>
-          <a href="views/forms-actions.html" class="btn btn--primary">Open Forms &amp; Actions</a>
+          <h3 data-i18n="home.forms.title">Forms &amp; Actions</h3>
+          <p data-i18n="home.forms.text">Text inputs, selects, checkboxes, submit/reset handlers with sample feedback.</p>
+          <a href="views/forms-actions.html" class="btn btn--primary" data-i18n="nav.forms-actions">Forms &amp; Actions</a>
+        </article>
+        <article class="card">
+          <h3 data-i18n="home.script-loader.title">Script Loader</h3>
+          <p data-i18n="home.script-loader.text">Dynamically load, reload, and unload an external &lt;script&gt; by URL.</p>
+          <a href="views/script-loader.html" class="btn btn--primary" data-i18n="nav.script-loader">Script Loader</a>
+        </article>
+        <article class="card">
+          <h3 data-i18n="home.editor.title">Editor &amp; Scratchpad</h3>
+          <p data-i18n="home.editor.text">Lightweight notes/JSON/Markdown scratchpad with draft save, line/char count, format, presets, copy, and clear.</p>
+          <a href="views/editor-scratchpad.html" class="btn btn--primary" data-i18n="nav.editor">Editor &amp; Scratchpad</a>
         </article>
       </div>
     </section>
 
     <section class="card">
-      <h2>Activity output (placeholder test actions)</h2>
-      <p class="empty" id="event-log-empty">No events yet. Interact with any page to see placeholder actions appear here.</p>
+      <h2 data-i18n="home.activity">Activity output (placeholder test actions)</h2>
+      <p class="empty" id="event-log-empty" data-i18n="home.activity-empty">No events yet. Interact with any page to see placeholder actions appear here.</p>
       <div class="event-log">
         <div class="event-log__header">
           <span class="event-log__title">Event log</span>
@@ -78,8 +98,6 @@
     </section>
   </main>
 
-  <footer class="footer">
-    Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker
-  </footer>
+  <footer class="footer" data-i18n="generic.footer">Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker</footer>
 </body>
 </html>

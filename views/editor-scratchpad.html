@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="site.title">Yaxmetry</title>
+  <meta name="description" content="Lightweight notes / JSON / Markdown scratchpad with draft save, line/character count, format, presets, copy, and clear.">
+  <link rel="stylesheet" href="../css/vars.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="generic.skip">Skip to main content</a>
+  <div id="aria-announcer" aria-live="polite" class="sr-only"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand" data-i18n="site.brand" aria-label="Yaxmetry home">Yaxmetry</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html" data-i18n="nav.home">Home / Overview</a>
+        <a href="interactive-tests.html" data-i18n="nav.interactive-tests">Interactive Tests</a>
+        <a href="tabs-navigation.html" data-i18n="nav.tabs-navigation">Navigation &amp; Tabs</a>
+        <a href="forms-actions.html" data-i18n="nav.forms-actions">Forms &amp; Actions</a>
+        <a href="script-loader.html" data-i18n="nav.script-loader">Script Loader</a>
+        <a href="editor-scratchpad.html" data-i18n="nav.editor">Editor &amp; Scratchpad</a>
+      </nav>
+      <div class="header-toolbar" role="group" aria-label="Settings">
+        <button class="toolbar-btn" data-theme-switch aria-label="Toggle dark/light theme" title="Toggle theme">🌓</button>
+        <div class="toolbar-separator" aria-hidden="true"></div>
+        <button class="toolbar-btn" data-lang-switch="en" aria-label="English">EN</button>
+        <button class="toolbar-btn" data-lang-switch="de" aria-label="Deutsch">DE</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1 data-i18n="editor.heading">Editor &amp; Scratchpad</h1>
+      <p class="page-subtitle" data-i18n="editor.subtitle">Lightweight notes / JSON / Markdown scratchpad with draft save, line/character count, format, presets, copy, and clear.</p>
+    </div>
+
+    <section class="card">
+      <div class="editor" id="editor-scratchpad">
+        <div class="editor__toolbar" role="group" aria-label="Editor actions">
+          <button class="btn btn--secondary toolbar-btn--small" id="editor-btn-format" data-i18n="editor.toolbar-format">Format / beautify</button>
+          <button class="btn btn--secondary toolbar-btn--small" id="editor-btn-copy" data-i18n="editor.toolbar-copy">Copy</button>
+          <button class="btn btn--secondary toolbar-btn--small" id="editor-btn-clear" data-i18n="editor.toolbar-clear">Clear</button>
+          <span style="height:1rem;width:1px;background:var(--color-border);display:inline-block;vertical-align:middle;"></span>
+          <span class="sr-only" data-i18n="editor.toolbar-presets">Presets</span>
+          <button class="preset-chip" data-preset="json-valid" data-i18n="editor.preset-json-valid">JSON: valid</button>
+          <button class="preset-chip" data-preset="json-invalid" data-i18n="editor.preset-json-invalid">JSON: invalid</button>
+          <button class="preset-chip" data-preset="markdown" data-i18n="editor.preset-markdown">Markdown sample</button>
+          <button class="preset-chip" data-preset="plain" data-i18n="editor.preset-plain">Plain text</button>
+          <div id="editor-status" class="hidden"></div>
+        </div>
+        <textarea id="editor-textarea" class="editor__textarea" placeholder="Type notes, JSON, or Markdown here…" aria-label="Editor content"></textarea>
+        <div class="editor__meta">
+          <span>
+            <span data-i18n="editor.lines">Lines</span>: <span id="editor-lines">0</span>
+            &nbsp;|&nbsp;
+            <span data-i18n="editor.chars">Characters</span>: <span id="editor-chars">0</span>
+          </span>
+          <span>Drafts auto-save to localStorage.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="editor.activity">Activity output</h2>
+      <p class="empty" id="event-log-empty" data-i18n="editor.activity-empty">No events yet. Use the editor above to see placeholder actions.</p>
+      <div class="event-log">
+        <div class="event-log__header">
+          <span class="event-log__title">Event log</span>
+          <button id="clear-events" class="event-log__clear" aria-label="Clear event log">Clear</button>
+        </div>
+        <ul id="event-log-list" class="event-log__list" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-i18n="generic.footer">Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker</footer>
+</body>
+</html>

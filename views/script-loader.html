@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaxmetry — Dynamic Script Loader</title>
+  <meta name="description" content="Dynamically load, reload, and unload an external script at runtime for testing.">
+  <link rel="stylesheet" href="../css/vars.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand" aria-label="Yaxmetry home">Yaxmetry</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home / Overview</a>
+        <a href="interactive-tests.html">Interactive Tests</a>
+        <a href="tabs-navigation.html">Navigation &amp; Tabs</a>
+        <a href="forms-actions.html">Forms &amp; Actions</a>
+        <a href="script-loader.html" aria-current="page">Script Loader</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1>Dynamic Script Loader</h1>
+      <p class="page-subtitle">Inject, reload, or remove an external <code>&lt;script&gt;</code> at runtime. Useful for pointing the page at a local dev tracker or CDN during testing.</p>
+    </div>
+
+    <section class="card">
+      <h2>Loader control</h2>
+      <div class="loader-control" id="script-loader">
+        <div class="field">
+          <label for="script-url">Script URL</label>
+          <input id="script-url" type="url" placeholder="https://example.com/tracker.js" required>
+          <p class="field-note">Enter an absolute URL (include http:// or https://), e.g. a local dev server or CDN.</p>
+        </div>
+        <div class="field">
+          <label>Script options</label>
+          <div class="loader-options">
+            <div class="checkbox-field">
+              <input id="script-module" type="checkbox">
+              <label for="script-module">type="module"</label>
+            </div>
+            <div class="checkbox-field">
+              <input id="script-async" type="checkbox">
+              <label for="script-async">async</label>
+            </div>
+            <div class="checkbox-field">
+              <input id="script-defer" type="checkbox">
+              <label for="script-defer">defer</label>
+            </div>
+            <div class="checkbox-field">
+              <input id="script-cachebust" type="checkbox" checked>
+              <label for="script-cachebust">Cache-bust (?t=timestamp)</label>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="script-data-attr">Optional data-* attribute</label>
+          <div style="display:flex; gap:var(--spacing-sm);">
+            <input id="script-data-attr" type="text" placeholder="data-test-id" style="width:45%;">
+            <input id="script-data-val" type="text" placeholder="value" style="width:45%;">
+          </div>
+          <p class="field-note">Added to the injected &lt;script&gt; when both fields are filled.</p>
+        </div>
+        <div class="field">
+          <label for="script-snippet">Optional init snippet (runs after load)</label>
+          <textarea id="script-snippet" rows="2" placeholder="window.myTracker && window.myTracker.init()"></textarea>
+          <p class="field-note">Runs in the page context once the script loads. Eval'd — only paste snippets you trust.</p>
+        </div>
+        <div class="btn-group">
+          <button id="script-load" class="btn btn--primary" data-yax-trigger data-yax-kind="click">Load Script</button>
+          <button id="script-reload" class="btn btn--secondary" data-yax-trigger data-yax-kind="click">Reload / Replace</button>
+          <button id="script-unload" class="btn btn--danger" data-yax-trigger data-yax-kind="click">Unload / Remove</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Status &amp; log</h2>
+      <div class="loader-status-area">
+        <div class="loader-status loader-status--info" id="script-loader-status">Idle</div>
+        <div class="loader-meta">
+          <span id="script-loader-kind">—</span>
+          <span id="script-loader-time">—</span>
+        </div>
+        <p class="loader-url" id="script-loader-url">No URL loaded yet.</p>
+      </div>
+      <div class="event-log">
+        <div class="event-log__header">
+          <span class="event-log__title">Loader log</span>
+          <button id="script-loader-clear-log" class="event-log__clear" aria-label="Clear loader log">Clear</button>
+        </div>
+        <ul id="script-loader-log-list" class="event-log__list" aria-live="polite"></ul>
+      </div>
+      <div class="status-banner status-banner--info">
+        <strong>Browser note:</strong> For cross-origin scripts, the <code>error</code> event may not expose detailed network or CORS reasons. When a load fails, check DevTools &rarr; Network and Console for full diagnostics.
+        <button class="status-banner__dismiss" aria-label="Dismiss">&times;</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Yaxmetry playground &middot; static HTML/CSS/JS only &middot; no analytics tracker
+  </footer>
+</body>
+</html>
